@@ -1,0 +1,27 @@
+Router>en
+Router#config t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Router(config)#int
+Router(config)#interface fa
+Router(config)#interface fastEthernet 0/0
+Router(config-if)#ip address 200.1.1.254 255.255.255.0
+Router(config-if)#no shutdown
+
+Router(config-if)#
+%LINK-5-CHANGED: Interface FastEthernet0/0, changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/0, changed state to up
+
+Router(config-if)#exit
+
+Router(config)#hostname R1
+R1(config)#
+
+R1(config)#ip dhcp pool DD
+R1(dhcp-config)#network 200.1.1.0 255.255.255.0 
+R1(dhcp-config)#default-router 200.1.1.254
+R1(dhcp-config)#dns-server 8.8.8.8
+R1(dhcp-config)#exit
+R1(config)#
+R1(config)#ip dhcp excluded-address 200.1.1.240 200.1.1.254
+R1(config)#
